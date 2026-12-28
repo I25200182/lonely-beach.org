@@ -287,9 +287,11 @@ if (new URLSearchParams(location.search).has('add')){
     map.on('load', () => { icons(); draw(); if (tileUrl) loadBusinesses().catch(() => {}); });
     map.on('click', e => {
       const {x, y} = e.point, hits = map.queryRenderedFeatures([[x-20, y-20], [x+20, y+20]], {layers:['places', 'homepin', 'selpin']});
-      let best = null, near = 1e9;
-      for (const f of hits){ const p = places.find(q => q.id === f.properties.id); if (!p) continue; const a = map.project([p.lng, p.lat]), d = Math.hypot(a.x-x, a.y-y); if (d < near){ near = d; best = p; } }
-      if (best){ back = null; show(best); } else clear();
+      const at = p => { const a = map.project([p.lng, p.lat]); return Math.hypot(a.x-x, a.y-y); };
+      const under = [...new Set(hits.map(f => f.properties.id))].map(id => places.find(p => p.id === id)).filter(Boolean).sort((a, b) => at(a) - at(b));
+      if (!under.length) return clear();
+      const same = under.filter(p => at(p) - at(under[0]) < 9);          // pins too close to tell apart: ask
+      if (same.length > 1) list(same, 'Which one?'); else { back = null; show(same[0]); }
     });
     for (const l of ['places', 'homepin']){ map.on('mouseenter', l, () => map.getCanvas().style.cursor = 'pointer'); map.on('mouseleave', l, () => map.getCanvas().style.cursor = ''); }
   } catch (e) { console.error(e); say('The map could not start on this browser. Try the directions on the Lonely Beach website.'); }
