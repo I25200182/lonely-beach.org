@@ -160,7 +160,7 @@ function shut(){ $('sheet').hidden = true; $('foot').hidden = false; }
 const gdir = p => 'https://www.google.com/maps/dir/?api=1&destination=' + p.lat + ',' + p.lng;
 function show(p, fly){
   const c = CATS[p.cat], home = p.cat === 'home', d = me && km(me, p);
-  if (fly) map.flyTo({center:[p.lng, p.lat], zoom:Math.max(map.getZoom(), 15.5), offset:[0, -Math.min(innerHeight*.16, 120)]});
+  if (fly && map) map.flyTo({center:[p.lng, p.lat], zoom:Math.max(map.getZoom(), 15.5), offset:[0, -Math.min(innerHeight*.16, 120)]});
   open(`<h2>${esc(p.name)}</h2><p class="muted">${c[0]} ${esc(home ? 'Restaurant and bungalows since 2008' : p.kind || c[1].replace(/s$/, ''))}${d ? ' · ' + far(d) + ' away in a straight line' : ''}</p>` +
     (p.note ? `<p>${esc(p.note)}</p>` : '') + '<div class="acts">' +
     (home || p.route ? '<a class="act coral" href="/#find">The way in, with photos</a>' : '') +
@@ -242,8 +242,14 @@ if (new URLSearchParams(location.search).has('add')){
       if (m && !tileUrl) await loadTileUrl();
       return {data: await get(m ? tileAt(m[1], m[2], m[3]) : req.url.replace('kr://', 'https://'), false, abort.signal)};
     });
-    map = new maplibregl.Map({container:'map', style:style(), bounds:[[103.205,10.645],[103.32,10.785]], fitBoundsOptions:{padding:{top:110,bottom:90,left:10,right:10}},
-      maxBounds:[[102.95,10.45],[103.6,10.95]], minZoom:9.5, maxZoom:19, pitchWithRotate:false, dragRotate:false, attributionControl:{compact:true}});
+    try { map = new maplibregl.Map({container:'map', style:style(), bounds:[[103.205,10.645],[103.32,10.785]], fitBoundsOptions:{padding:{top:110,bottom:90,left:10,right:10}},
+      maxBounds:[[102.95,10.45],[103.6,10.95]], minZoom:9.5, maxZoom:19, pitchWithRotate:false, dragRotate:false, attributionControl:{compact:true}}); }
+    catch (e) { map = null; }
+    if (!map){
+      $('map').innerHTML = '<p class="nomap">This browser can’t draw the map, but the buttons and search still list every place, with directions.</p>';
+      if (tileUrl) await loadBusinesses();
+      return;
+    }
     window.krMap = map;
     map.touchZoomRotate.disableRotation();
     const geo = new maplibregl.GeolocateControl({positionOptions:{enableHighAccuracy:true}, trackUserLocation:true, fitBoundsOptions:{maxZoom:16}});

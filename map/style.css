@@ -36,3 +36,4 @@ header>*{pointer-events:auto}
 .maplibregl-ctrl-bottom-right{bottom:env(safe-area-inset-bottom)}
 .maplibregl-ctrl-group button{width:44px;height:44px}
 @media(min-width:760px){#sheet{left:12px;right:auto;bottom:100px;width:400px;border-radius:20px;max-height:calc(100% - 250px)}#chips{flex-wrap:wrap;max-width:760px}}
+.nomap{position:absolute;top:190px;left:20px;right:20px;max-width:440px;background:#fffaf0;border-radius:14px;padding:16px}
