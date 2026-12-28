@@ -121,6 +121,7 @@ const style = () => ({version:8, glyphs:'kr://' + HOST.slice(8) + '/fonts/{fonts
   },
   layers:[
     {id:'land', type:'background', paint:{'background-color':'#f3e8cf'}},
+    // satellite pictures go in here, under roads and trails: see satellite()
     {id:'wood', type:'fill', source:'m', 'source-layer':'landcover', filter:['match',['get','class'],['wood','grass','farmland'],true,false], paint:{'fill-color':['match',['get','class'],'wood','#a9cf9c','#cfe0ae'], 'fill-antialias':false}},
     {id:'sand', type:'fill', source:'m', 'source-layer':'landcover', filter:['==',['get','class'],'sand'], paint:{'fill-color':'#fbdf93'}},
     {id:'water', type:'fill', source:'m', 'source-layer':'water', paint:{'fill-color':'#a9d8dc'}},
@@ -130,6 +131,7 @@ const style = () => ({version:8, glyphs:'kr://' + HOST.slice(8) + '/fonts/{fonts
     {id:'path', type:'line', source:'m', 'source-layer':'transportation', minzoom:12, filter:['match',['get','class'],['path','track'],true,false], paint:{'line-color':'#96703a','line-width':['interpolate',['linear'],['zoom'],12,.8,17,2.6],'line-dasharray':[2.5,1.6]}},
     road('case', ['motorway','trunk','primary','secondary','tertiary','minor','service'], '#b89f72', 4.6),
     road('road', ['motorway','trunk','primary','secondary','tertiary','minor','service'], '#ffffff', 3),
+    {id:'trailcase', type:'line', source:'m', 'source-layer':'transportation_name', filter:TRAIL, layout:{'line-cap':'round','line-join':'round',visibility:'none'}, paint:{'line-color':'#15262b','line-opacity':.75,'line-width':['interpolate',['linear'],['zoom'],11,4,17,9]}},
     {id:'trail', type:'line', source:'m', 'source-layer':'transportation_name', filter:TRAIL, layout:{'line-cap':'round','line-join':'round'}, paint:{'line-color':'#b13d1a','line-width':['interpolate',['linear'],['zoom'],11,2,17,6]}},
     label('roadname', 'transportation_name', ['!', TRAIL], 12, '#6b5a3a', {'symbol-placement':'line'}),
     label('sea', 'water_name', null, 13, '#24707b', {'text-max-width':7}),
@@ -160,6 +162,36 @@ function draw(){
   s.setData({type:'FeatureCollection', features: places.filter(shown).map(p => ({type:'Feature', geometry:{type:'Point', coordinates:[p.lng, p.lat]},
     properties:{id:p.id, name:p.name, cat:p.cat, rank:p.osm ? Math.max(3, RANK[p.cat]) : RANK[p.cat]}}))});
 }
+
+/* ---------- satellite ----------
+   No key: Sentinel-2 cloudless 2016 (free, CC BY 4.0, about 10 m per dot).
+   With satelliteKey in places.json: Esri World Imagery, sharp enough to see roofs and palms. */
+let sat = false;
+function satSource(){
+  return cfg.satelliteKey ? {type:'raster', tileSize:256, maxzoom:18, tiles:['https://ibasemaps-api.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}?token=' + encodeURIComponent(cfg.satelliteKey)],
+      attribution:'Powered by <a href="https://www.esri.com">Esri</a> | Esri, Vantor, Earthstar Geographics, and the GIS User Community'}
+    : {type:'raster', tileSize:256, maxzoom:14, tiles:['https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg'],
+      attribution:'<a href="https://cloudless.eox.at">EOxCloudless</a> by <a href="https://eox.at">EOX IT Services GmbH</a> (Contains modified Copernicus Sentinel data 2016 &amp; 2017)'};
+}
+function satellite(on){
+  if (!map || !map.getLayer('land')) return;
+  if (on && !navigator.onLine) return say('Satellite pictures need a signal.', 4000);
+  if (on && !map.getSource('sat')){
+    map.addSource('sat', satSource());
+    map.addLayer({id:'sat', type:'raster', source:'sat', paint: cfg.satelliteKey ? {} : {'raster-brightness-min':.12,'raster-contrast':.15,'raster-saturation':.2}}, 'wood');
+  }
+  sat = on;
+  const vis = (id, v) => map.setLayoutProperty(id, 'visibility', v ? 'visible' : 'none');
+  vis('sat', on); vis('trailcase', on);
+  ['wood', 'sand', 'water', 'stream', 'build', 'case'].forEach(id => vis(id, !on));
+  map.setPaintProperty('trail', 'line-color', on ? '#ffd23f' : '#b13d1a');
+  map.setPaintProperty('path', 'line-color', on ? '#ffffff' : '#96703a');
+  map.setPaintProperty('road', 'line-opacity', on ? .6 : 1);
+  map.setPaintProperty('ferry', 'line-color', on ? '#cfeef2' : '#3f8f9b');
+  $('sat').setAttribute('aria-pressed', on);
+  document.body.classList.toggle('sat', on);
+}
+$('sat').onclick = () => satellite(!sat);
 
 /* ---------- panels ---------- */
 let back = null;                                         // the list to return to from a place
@@ -228,7 +260,7 @@ $('save').onclick = async () => {
   say('');
   const ios = /iPhone|iPad/.test(navigator.userAgent), app = matchMedia('(display-mode: standalone)').matches;
   open('<h2>Saved</h2><p>The map now works on this phone without signal.</p>' + (app ? '' : install ? '<div class="acts"><button class="act coral" id="inst">Add to Home Screen</button></div>' :
-    `<p>To keep it like an app: ${ios ? 'tap Share in Safari, then Add to Home Screen. Open it from there once while online, and tap Save offline again.' : 'open your browser menu and choose Add to Home screen or Install.'}</p>`));
+    `<p>To keep it like an app: ${ios ? 'tap Share in Safari, then Add to Home Screen. Open it from there once while online, and tap Save again.' : 'open your browser menu and choose Add to Home screen or Install.'}</p>`));
   if ($('inst')) $('inst').onclick = () => { install.prompt(); shut(); };
 };
 let install = null;
@@ -262,7 +294,7 @@ if (new URLSearchParams(location.search).has('add')){
   try {
     cfg = await (await fetch('places.json')).json();
     places = [{id:'home', cat:'home', note:'Quiet beach at the northern tip of the island. Day visitors are welcome for lunch.', ...cfg.home}, ...cfg.places, ...(window.krMine || [])];
-    try { await loadTileUrl(); } catch (e) { say('No signal and no saved map yet. Connect once, then tap Save offline.'); }
+    try { await loadTileUrl(); } catch (e) { say('No signal and no saved map yet. Connect once, then tap Save.'); }
     maplibregl.addProtocol('kr', async (req, abort) => {
       const m = req.url.match(/^kr:\/\/tile\/(\d+)\/(\d+)\/(\d+)$/);
       if (m && !tileUrl) await loadTileUrl();

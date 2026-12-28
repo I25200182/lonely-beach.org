@@ -1,5 +1,6 @@
 {
- "_help": "Hand-picked places. Add your own here: id, name, cat, lat, lng, note. cat is one of: home, boats, village, beach, food, stay, do, health, shops, moto, money, temple. 'sameAsHome' lists other names for our own listing. 'closed' lists names known to have shut. 'google' links a name to its Google listing ID.",
+ "_help": "Hand-picked places. Add your own here: id, name, cat, lat, lng, note. cat is one of: home, boats, village, beach, food, stay, do, health, shops, moto, money, temple. 'sameAsHome' lists other names for our own listing. 'closed' lists names known to have shut. 'google' links a name to its Google listing ID. 'satelliteKey' is the ArcGIS Location Platform key for sharp satellite pictures; it is visible in the page, so limit it to our web addresses.",
+ "satelliteKey": "",
  "home": {
   "name": "Lonely Beach Restaurant & Bungalows",
   "lat": 10.77142,

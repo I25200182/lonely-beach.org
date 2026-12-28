@@ -40,3 +40,7 @@ header>*{pointer-events:auto}
 a.row{text-decoration:none}
 .backbtn{min-height:44px;margin:-10px 0 4px -6px;padding:0 6px;border:0;background:none;color:#8f2f12;font-weight:700;font-size:15px;cursor:pointer}
 .row:active{background:#f1e6cd}
+#foot [aria-pressed=true]{background:var(--deep);color:#fff}
+body.sat #foot{bottom:calc(84px + env(safe-area-inset-bottom))}
+body.sat #status{bottom:calc(142px + env(safe-area-inset-bottom))}
+@media(max-width:520px){#foot{right:58px;gap:6px}#foot button{padding:0 12px}#foot .wide{display:none}}
