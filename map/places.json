@@ -1,21 +1,151 @@
 {
-  "_help": "Hand-picked places. Add your own here: id, name, cat, lat, lng, note. cat is one of: home, boats, village, beach, food, stay, do, health, shops, moto, money, temple. 'hideNames' and 'hideNearHome' keep nearby rivals off the map.",
-  "home": {"name": "Lonely Beach Restaurant & Bungalows", "lat": 10.77142, "lng": 103.23024},
-  "hideNames": ["lily", "lonely beach eco resort", "lonely resto"],
-  "hideNearHome": {"km": 1.2, "cats": ["food", "stay"]},
-  "places": [
-    {"id": "koh-touch-pier", "name": "Koh Touch pier", "cat": "boats", "lat": 10.66625, "lng": 103.27474, "note": "Main village and the most common ferry stop."},
-    {"id": "koh-touch-speed", "name": "Koh Touch speed ferry pier", "cat": "boats", "lat": 10.66563, "lng": 103.27442, "note": "Check your ticket for which pier your boat uses."},
-    {"id": "long-set-pier", "name": "Long Set pier", "cat": "boats", "lat": 10.68185, "lng": 103.28682},
-    {"id": "long-set-east-pier", "name": "Long Set east pier", "cat": "boats", "lat": 10.68115, "lng": 103.2946},
-    {"id": "sok-san-pier", "name": "Sok San pier", "cat": "boats", "lat": 10.70801, "lng": 103.23099},
-    {"id": "koh-touch", "name": "Koh Touch", "cat": "village", "lat": 10.6668, "lng": 103.2731, "note": "The main village."},
-    {"id": "sok-san", "name": "Sok San", "cat": "village", "lat": 10.7095, "lng": 103.2345, "note": "West coast village at the top of Long Beach."},
-    {"id": "preaek-svay", "name": "Preaek Svay", "cat": "village", "lat": 10.7619, "lng": 103.2483, "note": "The last village before Lonely Beach. The jungle track starts by the pagoda."},
-    {"id": "daem-thkov", "name": "Daem Thkov", "cat": "village", "lat": 10.7114, "lng": 103.3098, "note": "East coast fishing village."},
-    {"id": "pagoda", "name": "Preaek Svay pagoda", "cat": "temple", "lat": 10.76359, "lng": 103.24699, "note": "Start of the way to Lonely Beach: about 10 minutes by moto or 45 minutes on foot.", "route": true},
-    {"id": "lonely-beach-sand", "name": "Lonely Beach", "cat": "beach", "lat": 10.77301, "lng": 103.23036, "note": "Quiet white sand at the northern tip."},
-    {"id": "long-set-beach", "name": "Long Set Beach", "cat": "beach", "lat": 10.68305, "lng": 103.28793},
-    {"id": "long-beach", "name": "Long Beach", "cat": "beach", "lat": 10.6909, "lng": 103.2544, "note": "The long west coast beach below Sok San."}
-  ]
+ "_help": "Hand-picked places. Add your own here: id, name, cat, lat, lng, note. cat is one of: home, boats, village, beach, food, stay, do, health, shops, moto, money, temple. 'sameAsHome' lists other names for our own listing. 'closed' lists names known to have shut. 'google' links a name to its Google listing ID.",
+ "home": {
+  "name": "Lonely Beach Restaurant & Bungalows",
+  "lat": 10.77142,
+  "lng": 103.23024,
+  "gid": "ChIJu0MKWBvBBzER8nTz9cGHyWY"
+ },
+ "places": [
+  {
+   "id": "koh-touch-pier",
+   "name": "Koh Touch pier",
+   "cat": "boats",
+   "lat": 10.66625,
+   "lng": 103.27474,
+   "note": "Main village and the most common ferry stop."
+  },
+  {
+   "id": "koh-touch-speed",
+   "name": "Koh Touch speed ferry pier",
+   "cat": "boats",
+   "lat": 10.66563,
+   "lng": 103.27442,
+   "note": "Check your ticket for which pier your boat uses."
+  },
+  {
+   "id": "long-set-pier",
+   "name": "Long Set pier",
+   "cat": "boats",
+   "lat": 10.68185,
+   "lng": 103.28682,
+   "gid": "ChIJK39d0Y7pBzERrcGwZ_Csegc"
+  },
+  {
+   "id": "long-set-east-pier",
+   "name": "Long Set east pier",
+   "cat": "boats",
+   "lat": 10.68115,
+   "lng": 103.2946,
+   "gid": "ChIJO9e5IYbpBzERM_nz8LA0D6E"
+  },
+  {
+   "id": "sok-san-pier",
+   "name": "Sok San pier",
+   "cat": "boats",
+   "lat": 10.70801,
+   "lng": 103.23099
+  },
+  {
+   "id": "koh-touch",
+   "name": "Koh Touch",
+   "cat": "village",
+   "lat": 10.6668,
+   "lng": 103.2731,
+   "note": "The main village."
+  },
+  {
+   "id": "sok-san",
+   "name": "Sok San",
+   "cat": "village",
+   "lat": 10.7095,
+   "lng": 103.2345,
+   "note": "West coast village at the top of Long Beach."
+  },
+  {
+   "id": "preaek-svay",
+   "name": "Preaek Svay",
+   "cat": "village",
+   "lat": 10.7619,
+   "lng": 103.2483,
+   "note": "The last village before Lonely Beach. The jungle track starts by the pagoda."
+  },
+  {
+   "id": "daem-thkov",
+   "name": "Daem Thkov",
+   "cat": "village",
+   "lat": 10.7114,
+   "lng": 103.3098,
+   "note": "East coast fishing village."
+  },
+  {
+   "id": "pagoda",
+   "name": "Preaek Svay pagoda",
+   "cat": "temple",
+   "lat": 10.76359,
+   "lng": 103.24699,
+   "note": "Start of the way to Lonely Beach: about 10 minutes by moto or 45 minutes on foot.",
+   "route": true
+  },
+  {
+   "id": "lonely-beach-sand",
+   "name": "Lonely Beach",
+   "cat": "beach",
+   "lat": 10.77301,
+   "lng": 103.23036,
+   "note": "Quiet white sand at the northern tip."
+  },
+  {
+   "id": "long-set-beach",
+   "name": "Long Set Beach",
+   "cat": "beach",
+   "lat": 10.68305,
+   "lng": 103.28793,
+   "gid": "ChIJb_1aIwDpBzER1BtuG9JWKb8"
+  },
+  {
+   "id": "long-beach",
+   "name": "Long Beach",
+   "cat": "beach",
+   "lat": 10.6909,
+   "lng": 103.2544,
+   "note": "The long west coast beach below Sok San."
+  }
+ ],
+ "sameAsHome": [
+  "lonely beach eco resort",
+  "lonely resto"
+ ],
+ "closed": [],
+ "notBusinesses": [
+  "bike",
+  "jungle trail closed"
+ ],
+ "google": {
+  "natural kitchen": "ChIJ9aQ5MNXBBzERDiBNn9bjkQc",
+  "ah far kitchen": "ChIJi1owdgDBBzERX6IRX68ljyg",
+  "natura": "ChIJY1nWn4HBBzERbOngCaScpHM",
+  "long set restaurant": "ChIJCVkf9vzpBzERTSNdvayxyUg",
+  "sandbank restaurant": "ChIJodKSO-_pBzERKZ3k6NIXZwY",
+  "rock & reggae bar": "ChIJc4TGqdHBBzERD2-0nQ2l0Ac",
+  "enocafe coffee & italian restaurant": "ChIJ6btAC-3hBzERcGL_1X8UvCM",
+  "white sand ark resort": "ChIJHwn8_3DBBzERf3PLEL_JMxM",
+  "golden beach resort": "ChIJ8fvnCiXBBzERb_Hv5nNovYk",
+  "sok san beach resort": "ChIJk5_CjcTBBzERIyH9-wUAeGc",
+  "long beach resort": "ChIJT0fr8x3BBzERKKh9l9zjAWE",
+  "long set resort": "ChIJ17GcnujpBzERYTV9NGsdjAM",
+  "mad monkey hostel": "ChIJB0QNm67BBzERm4sKJqAhYTY",
+  "blue zone hostel": "ChIJseHdCADpBzERZnbJzG6cPEg",
+  "white pearl beach": "ChIJvfywlhbpBzERzqpmZf6NZfA",
+  "royal c resort": "ChIJSQ_zrbHhBzERPun4WFUVoQc",
+  "beachwalk koh rong": "ChIJH6veJqDpBzERtehrsvUNkuY",
+  "treehouse bungalows": "ChIJWzpsopLpBzERWSrNsiQjLM4",
+  "smile bungalow": "ChIJoakvT4zpBzERXKceQpzulUY",
+  "psk koh rong boutique (real location)": "ChIJW1z9T4npBzER0s7BL2oAtgM",
+  "skybar": "ChIJs7vVqY7pBzERHYzyPAY5c40",
+  "koh rong villa guesthouse": "ChIJr71gWt7pBzER1XriabmBfC0",
+  "roomy guesthouse": "ChIJ4a6LC8zpBzERzxhbE22_MA4",
+  "koh rong 71 guesthouse & restaurant-bar": "ChIJabqRaQDBBzERDAFX4phGkKE",
+  "best friend pharmacabinet": "ChIJa01usI7pBzERfKMfNKer9zg"
+ }
 }

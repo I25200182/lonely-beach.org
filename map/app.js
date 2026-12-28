@@ -89,15 +89,18 @@ async function loadBusinesses(){
       if (!name || !c) continue;
       const [lng, lat] = f.toGeoJSON(x, y, z).geometry.coordinates;
       if (typeof lng !== 'number' || lat < SOUTH) continue;
-      found.set(name + '|' + lng.toFixed(4) + '|' + lat.toFixed(4), {id: 'osm' + found.size, name, cat: c, lat, lng, kind: String(p.subclass || p.class).replace(/_/g, ' '), osm: true});
+      const id = 'osm' + name + '|' + lng.toFixed(5) + '|' + lat.toFixed(5);     // one id per real place
+      found.set(id, {id, name, cat: c, lat, lng, kind: String(p.subclass || p.class).replace(/_/g, ' '), osm: true, gid: cfg.google[name.toLowerCase()]});
     }
   });
-  const home = cfg.home, near = cfg.hideNearHome, hide = cfg.hideNames.map(s => s.toLowerCase());
-  const own = places.filter(p => !p.osm);
-  const extra = [...found.values()].filter(p =>
-    !hide.some(h => p.name.toLowerCase().includes(h)) &&
-    !(near.cats.includes(p.cat) && km(p, home) < near.km) &&
-    !own.some(o => o.cat === p.cat && km(o, p) < .08));
+  const skip = cfg.sameAsHome.concat(cfg.closed, cfg.notBusinesses).map(x => x.toLowerCase());
+  const own = places.filter(p => !p.osm), extra = [];
+  for (const p of found.values()){
+    if (skip.includes(p.name.toLowerCase())) continue;
+    if (own.some(o => o.cat === p.cat && km(o, p) < .08)) continue;
+    if (extra.some(o => o.cat === p.cat && o.name === p.name && km(o, p) < .05)) continue;   // same place seen in two tiles
+    extra.push(p);
+  }
   places = own.concat(extra);
   draw();
   return bad;
@@ -113,7 +116,8 @@ const TRAIL = ['in', 'lonely beach', ['downcase', ['coalesce', ['get','name'], '
 const style = () => ({version:8, glyphs:'kr://' + HOST.slice(8) + '/fonts/{fontstack}/{range}.pbf',
   sources:{
     m:{type:'vector', tiles:['kr://tile/{z}/{x}/{y}'], minzoom:0, maxzoom:14, attribution:'<a href="https://openfreemap.org">OpenFreeMap</a> © <a href="https://openmaptiles.org">OpenMapTiles</a> Data from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'},
-    p:{type:'geojson', data:{type:'FeatureCollection', features:[]}}
+    p:{type:'geojson', data:{type:'FeatureCollection', features:[]}},
+    s:{type:'geojson', data:{type:'FeatureCollection', features:[]}}
   },
   layers:[
     {id:'land', type:'background', paint:{'background-color':'#f3e8cf'}},
@@ -134,6 +138,8 @@ const style = () => ({version:8, glyphs:'kr://' + HOST.slice(8) + '/fonts/{fonts
       'text-field':['step',['zoom'],['case',['<',['get','rank'],3],['get','name'],''],14.5,['get','name']], 'text-font':['Noto Sans Bold'], 'text-size':['interpolate',['linear'],['zoom'],10,11.5,16,13.5],
       'text-variable-anchor':['top','bottom','left','right'], 'text-radial-offset':1.35, 'text-justify':'auto', 'text-optional':true, 'text-max-width':8, 'icon-padding':1
     }, paint:{'text-color':'#15262b','text-halo-color':'#fffaf0','text-halo-width':1.7}},
+    {id:'sel', type:'circle', source:'s', paint:{'circle-radius':['interpolate',['linear'],['zoom'],10,20,17,30],'circle-color':'#f7b733','circle-opacity':.55,'circle-stroke-color':'#b13d1a','circle-stroke-width':3}},
+    {id:'selpin', type:'symbol', source:'s', layout:{'icon-image':['get','cat'],'icon-size':.66,'icon-allow-overlap':true,'icon-ignore-placement':true}},
     {id:'homepin', type:'symbol', source:'p', filter:['==',['get','cat'],'home'], layout:{'icon-image':'home','icon-size':['interpolate',['linear'],['zoom'],10,.62,17,.95],'icon-allow-overlap':true,
       'text-field':'Lonely Beach Restaurant','text-font':['Noto Sans Bold'],'text-size':13.5,'text-max-width':9,'text-optional':true,'text-variable-anchor':['top','left','right'],'text-radial-offset':['interpolate',['linear'],['zoom'],10,1.7,17,2.5]}, paint:{'text-color':'#8f2f12','text-halo-color':'#fffaf0','text-halo-width':1.7}}
   ]});
@@ -156,39 +162,58 @@ function draw(){
 }
 
 /* ---------- panels ---------- */
+let back = null;                                         // the list to return to from a place
 function open(html){ $('body').innerHTML = html; $('sheet').hidden = false; $('sheet').scrollTop = 0; $('foot').hidden = true; }
 function shut(){ $('sheet').hidden = true; $('foot').hidden = false; }
+function select(p){ const s = map && map.getSource('s'); if (s) s.setData({type:'FeatureCollection', features: p ? [{type:'Feature', geometry:{type:'Point', coordinates:[p.lng, p.lat]}, properties:{id:p.id, cat:p.cat}}] : []}); }
+function setCat(c){ cat = c; document.querySelectorAll('#chips button').forEach(x => x.setAttribute('aria-pressed', x.dataset.c === c)); if (map && map.getLayer('places')) map.setLayoutProperty('places', 'icon-allow-overlap', !!c); draw(); }
+function clear(){ back = null; select(null); setCat(''); $('q').value = ''; shut(); }
+/* free part of the screen once the panel is open */
+const room = () => { const r = $('sheet').getBoundingClientRect(), wide = innerWidth >= 760; return {top:130, right:50, bottom: wide ? 90 : Math.max(90, innerHeight - r.top + 20), left: wide ? 430 : 40}; };
+const gplace = p => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(p.name + ' Koh Rong') + '&query_place_id=' + p.gid;
 const gdir = p => 'https://www.google.com/maps/dir/?api=1&destination=' + p.lat + ',' + p.lng;
-function show(p, fly){
+function show(p){
   const c = CATS[p.cat], home = p.cat === 'home', d = me && km(me, p);
-  if (fly && map) map.flyTo({center:[p.lng, p.lat], zoom:Math.max(map.getZoom(), 15.5), offset:[0, -Math.min(innerHeight*.16, 120)]});
-  open(`<h2>${esc(p.name)}</h2><p class="muted">${c[0]} ${esc(home ? 'Restaurant and bungalows since 2008' : p.kind || c[1].replace(/s$/, ''))}${d ? ' · ' + far(d) + ' away in a straight line' : ''}</p>` +
+  open((back ? '<button class="backbtn" id="back">‹ Back to list</button>' : '') +
+    `<h2>${esc(p.name)}</h2><p class="muted">${c[0]} ${esc(home ? 'Restaurant and bungalows since 2008' : p.kind || c[1].replace(/s$/, ''))}${d ? ' · ' + far(d) + ' away in a straight line' : ''}</p>` +
     (p.note ? `<p>${esc(p.note)}</p>` : '') + '<div class="acts">' +
     (home || p.route ? '<a class="act coral" href="/#find">The way in, with photos</a>' : '') +
     (home ? '<a class="act" href="/#menu">Menu</a><a class="act" href="/#rooms">Stay</a>' : '') +
-    `<a class="act" href="${gdir(p)}" target="_blank" rel="noopener">Google Maps directions</a></div>` +
-    (p.osm ? '<p class="muted">From OpenStreetMap. Places on the island open, move and close, so check before a long ride.</p>' : ''));
+    (p.gid ? `<a class="act" href="${gplace(p)}" target="_blank" rel="noopener">Reviews and hours on Google</a>` : '') +
+    `<a class="act" href="${gdir(p)}" target="_blank" rel="noopener">Directions</a></div>` +
+    (p.osm && !p.gid ? '<p class="muted">We haven’t confirmed this one is still open. Ask locally before a long ride.</p>' : ''));
+  if ($('back')) $('back').onclick = () => { const b = back; list(b.items, b.title, b.q); $('sheet').scrollTop = b.top; };
+  select(p);
+  if (map) map.easeTo({center:[p.lng, p.lat], zoom:Math.max(map.getZoom(), 15.5), padding:room(), duration:700});
 }
-function list(items, title){
-  const from = me || (map ? map.getCenter() : cfg.home), all = items.map(p => ({p, d: km(from, p)})).sort((a, b) => a.d - b.d).slice(0, 300);
-  open(`<h2>${esc(title)}</h2>` + (all.length ? all.map(({p, d}) => `<button class="row" data-id="${esc(p.id)}"><i>${CATS[p.cat][0]}</i><span><b>${esc(p.name)}</b><small>${far(d)} from ${me ? 'you' : map ? 'map centre' : 'Lonely Beach'}</small></span></button>`).join('') : '<p>Nothing on the map for that yet.</p>'));
+function list(items, title, q){
+  back = {items, title, q, top:0}; select(null);
+  const from = me || (map ? map.getCenter() : cfg.home), all = items.map(p => ({p, d: km(from, p)})).sort((a, b) => a.d - b.d);
+  open(`<h2>${esc(title)}</h2><p class="muted">${all.length} on the map</p>` + all.map(({p, d}) => `<button class="row" data-id="${esc(p.id)}"><i>${CATS[p.cat][0]}</i><span><b>${esc(p.name)}</b><small>${far(d)} from ${me ? 'you' : map ? 'map centre' : 'Lonely Beach'}</small></span></button>`).join('') +
+    `<a class="row" href="https://www.google.com/maps/search/${encodeURIComponent((q || title) + ' Koh Rong Cambodia')}" target="_blank" rel="noopener"><i>🔎</i><span><b>Look on Google Maps too</b><small>Newer places may only be listed there</small></span></a>`);
 }
-$('body').addEventListener('click', e => { const r = e.target.closest('[data-id]'); if (r) show(places.find(p => p.id === r.dataset.id), true); });
-$('close').onclick = () => { shut(); $('q').value = ''; };
+/* show the whole set on the map when a filter is chosen */
+function frame(items){
+  if (!map || !items.length) return;
+  const b = new maplibregl.LngLatBounds(); items.forEach(p => b.extend([p.lng, p.lat]));
+  map.fitBounds(b, {padding:room(), maxZoom:15.5, duration:700});
+}
+$('body').addEventListener('click', e => { const r = e.target.closest('[data-id]'); if (!r) return; if (back) back.top = $('sheet').scrollTop; show(places.find(p => p.id === r.dataset.id)); });
+$('close').onclick = clear;
 $('q').addEventListener('input', () => {
-  const q = $('q').value.trim().toLowerCase(); if (q.length < 2) return shut();
-  list(places.filter(p => (p.name + ' ' + CATS[p.cat][1] + ' ' + (p.kind || '')).toLowerCase().includes(q)), 'Results');
+  const q = $('q').value.trim().toLowerCase(); if (cat) setCat(''); if (q.length < 2) { back = null; select(null); return shut(); }
+  list(places.filter(p => (p.name + ' ' + CATS[p.cat][1] + ' ' + (p.kind || '')).toLowerCase().includes(q)), 'Results', $('q').value.trim());
 });
 function chips(){
   $('chips').innerHTML = Object.entries(CATS).filter(([k]) => k !== 'home').map(([k, v]) => `<button data-c="${k}" aria-pressed="${k === cat}">${v[0]} ${esc(v[1])}</button>`).join('');
 }
 $('chips').onclick = e => {
   const b = e.target.closest('button'); if (!b) return;
-  cat = cat === b.dataset.c ? '' : b.dataset.c;
-  document.querySelectorAll('#chips button').forEach(x => x.setAttribute('aria-pressed', x.dataset.c === cat));
-  draw(); cat ? list(places.filter(p => p.cat === cat), CATS[cat][1]) : shut();
+  if (cat === b.dataset.c) return clear();
+  $('q').value = ''; setCat(b.dataset.c); b.scrollIntoView({inline:'center', block:'nearest', behavior:'smooth'});
+  const items = places.filter(p => p.cat === cat); list(items, CATS[cat][1]); frame(items);
 };
-$('home').onclick = () => show(places.find(p => p.cat === 'home'), true);
+$('home').onclick = () => { back = null; show(places.find(p => p.cat === 'home')); };
 
 /* ---------- save for offline ---------- */
 $('save').onclick = async () => {
@@ -260,10 +285,13 @@ if (new URLSearchParams(location.search).has('add')){
     geo.on('outofmaxbounds', () => say('You’re not on Koh Rong yet. See you soon!', 5000));
     geo.on('error', () => say('Couldn’t get your location. Check that location is allowed for this page.', 6000));
     map.on('load', () => { icons(); draw(); if (tileUrl) loadBusinesses().catch(() => {}); });
-    for (const l of ['places', 'homepin']){
-      map.on('click', l, e => { const p = places.find(x => x.id === e.features[0].properties.id); if (p) show(p); });
-      map.on('mouseenter', l, () => map.getCanvas().style.cursor = 'pointer'); map.on('mouseleave', l, () => map.getCanvas().style.cursor = '');
-    }
+    map.on('click', e => {
+      const {x, y} = e.point, hits = map.queryRenderedFeatures([[x-20, y-20], [x+20, y+20]], {layers:['places', 'homepin', 'selpin']});
+      let best = null, near = 1e9;
+      for (const f of hits){ const p = places.find(q => q.id === f.properties.id); if (!p) continue; const a = map.project([p.lng, p.lat]), d = Math.hypot(a.x-x, a.y-y); if (d < near){ near = d; best = p; } }
+      if (best){ back = null; show(best); } else clear();
+    });
+    for (const l of ['places', 'homepin']){ map.on('mouseenter', l, () => map.getCanvas().style.cursor = 'pointer'); map.on('mouseleave', l, () => map.getCanvas().style.cursor = ''); }
   } catch (e) { console.error(e); say('The map could not start on this browser. Try the directions on the Lonely Beach website.'); }
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 })();
