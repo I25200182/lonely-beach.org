@@ -6,6 +6,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const HOST = 'https://tiles.openfreemap.org';
 const ISLAND = [103.17, 10.62, 103.34, 10.80];           // west, south, east, north
+const SOUTH = 10.645;                                    // below this is Koh Rong Samloem, the next island
 const CATS = {
   home:   ['🌴', 'Lonely Beach', '#b13d1a'],
   boats:  ['⛴', 'Boats', '#0b3c49'],
@@ -87,7 +88,7 @@ async function loadBusinesses(){
       const c = KIND[p.subclass] || KIND[p.class];
       if (!name || !c) continue;
       const [lng, lat] = f.toGeoJSON(x, y, z).geometry.coordinates;
-      if (typeof lng !== 'number') continue;
+      if (typeof lng !== 'number' || lat < SOUTH) continue;
       found.set(name + '|' + lng.toFixed(4) + '|' + lat.toFixed(4), {id: 'osm' + found.size, name, cat: c, lat, lng, kind: String(p.subclass || p.class).replace(/_/g, ' '), osm: true});
     }
   });
@@ -169,8 +170,8 @@ function show(p, fly){
     (p.osm ? '<p class="muted">From OpenStreetMap. Places on the island open, move and close, so check before a long ride.</p>' : ''));
 }
 function list(items, title){
-  const from = me || (map ? map.getCenter() : cfg.home), all = items.map(p => ({p, d: km(from, p)})).sort((a, b) => a.d - b.d).slice(0, 80);
-  open(`<h2>${esc(title)}</h2>` + (all.length ? all.map(({p, d}) => `<button class="row" data-id="${esc(p.id)}"><i>${CATS[p.cat][0]}</i><span><b>${esc(p.name)}</b><small>${far(d)} from ${me ? 'you' : 'map centre'}</small></span></button>`).join('') : '<p>Nothing on the map for that yet.</p>'));
+  const from = me || (map ? map.getCenter() : cfg.home), all = items.map(p => ({p, d: km(from, p)})).sort((a, b) => a.d - b.d).slice(0, 300);
+  open(`<h2>${esc(title)}</h2>` + (all.length ? all.map(({p, d}) => `<button class="row" data-id="${esc(p.id)}"><i>${CATS[p.cat][0]}</i><span><b>${esc(p.name)}</b><small>${far(d)} from ${me ? 'you' : map ? 'map centre' : 'Lonely Beach'}</small></span></button>`).join('') : '<p>Nothing on the map for that yet.</p>'));
 }
 $('body').addEventListener('click', e => { const r = e.target.closest('[data-id]'); if (r) show(places.find(p => p.id === r.dataset.id), true); });
 $('close').onclick = () => { shut(); $('q').value = ''; };
