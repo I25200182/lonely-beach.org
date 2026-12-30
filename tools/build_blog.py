@@ -19,9 +19,12 @@ def nice(d):
     d = datetime.date.fromisoformat(d)
     return f"{d.day} {d:%B %Y}"
 
+def pos(c):          # optional "pos": which part of the cover to keep on the wide card
+    return f' style="object-position:{e(c["pos"])}"' if c.get("pos") else ""
+
 def card(p, base):
     c = p["cover"]
-    return (f'<a class="post" href="{base}{p["slug"]}/"><img loading="lazy" src="{e(c["src"])}" width="{c["w"]}" height="{c["h"]}" alt="{e(c["alt"])}">'
+    return (f'<a class="post" href="{base}{p["slug"]}/"><img loading="lazy" src="{e(c["src"])}" width="{c["w"]}" height="{c["h"]}" alt="{e(c["alt"])}"{pos(c)}>'
             f'<div><time datetime="{p["date"]}">{nice(p["date"])}</time><h3>{e(p["title"])}</h3><p>{e(p["summary"])}</p><span>Read the story →</span></div></a>')
 
 INSTA = f'''<div class="igfeed">
@@ -111,7 +114,7 @@ assert n == 1, "BLOG markers missing in index.html"
 (ROOT / "index.html").write_text(home, "utf-8")
 
 newest = posts[0]["date"]
-urls = [("/", newest), ("/blog/", newest)] + [(f'/blog/{p["slug"]}/', p["date"]) for p in posts]
+urls = [("/", newest), ("/map/", "2026-12-28"), ("/blog/", newest)] + [(f'/blog/{p["slug"]}/', p["date"]) for p in posts]
 (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     "".join(f"  <url>\n    <loc>{SITE}{u}</loc>\n    <lastmod>{d}</lastmod>\n  </url>\n" for u, d in urls) + "</urlset>\n", "utf-8")
 print("built", len(posts), "post(s)")

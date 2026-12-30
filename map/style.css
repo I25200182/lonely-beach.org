@@ -44,3 +44,8 @@ a.row{text-decoration:none}
 body.sat #foot{bottom:calc(84px + env(safe-area-inset-bottom))}
 body.sat #status{bottom:calc(142px + env(safe-area-inset-bottom))}
 @media(max-width:520px){#foot{right:58px;gap:6px}#foot button{padding:0 12px}#foot .wide{display:none}}
+body.embed header,body.embed #save{display:none}
+body.embed .nomap{top:20px}
+body.embed #sheet{max-height:62%}
+body.embed #foot,body.embed.sat #foot{top:12px;bottom:auto;right:12px}
+@media(min-width:760px){body.embed #sheet{bottom:12px;max-height:calc(100% - 24px);width:340px}}

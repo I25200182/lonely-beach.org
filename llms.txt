@@ -14,7 +14,8 @@ Key facts
 
 Pages
 - [Home: map, directions, menu, activities, FAQ](https://lonely-beach.org/)
-- [Directions from the pagoda](https://lonely-beach.org/?from=pagoda)
+- [Directions](https://lonely-beach.org/#find)
+- [Koh Rong island map](https://lonely-beach.org/map/)
 - [Menu](https://lonely-beach.org/#menu)
 - [FAQ](https://lonely-beach.org/#faq)
 - [Beach blog: news and stories](https://lonely-beach.org/blog/)

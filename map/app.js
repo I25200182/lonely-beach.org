@@ -3,6 +3,9 @@
 (() => {
 'use strict';
 const $ = id => document.getElementById(id);
+/* /map/?embed=1 is the small version inside the home page: no search, filters or saving; links open the whole page */
+const EMBED = new URLSearchParams(location.search).has('embed');
+if (EMBED){ document.body.classList.add('embed'); const b = document.createElement('base'); b.target = '_top'; document.head.appendChild(b); }
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const HOST = 'https://tiles.openfreemap.org';
 const ISLAND = [103.17, 10.62, 103.34, 10.80];           // west, south, east, north
@@ -201,7 +204,7 @@ function select(p){ const s = map && map.getSource('s'); if (s) s.setData({type:
 function setCat(c){ cat = c; document.querySelectorAll('#chips button').forEach(x => x.setAttribute('aria-pressed', x.dataset.c === c)); if (map && map.getLayer('places')) map.setLayoutProperty('places', 'icon-allow-overlap', !!c); draw(); }
 function clear(){ back = null; select(null); setCat(''); $('q').value = ''; shut(); }
 /* free part of the screen once the panel is open */
-const room = () => { const r = $('sheet').getBoundingClientRect(), wide = innerWidth >= 760; return {top:130, right:50, bottom: wide ? 90 : Math.max(90, innerHeight - r.top + 20), left: wide ? 430 : 40}; };
+const room = () => { const r = $('sheet').getBoundingClientRect(), wide = innerWidth >= 760; return {top:EMBED ? 30 : 130, right:50, bottom: wide ? 90 : Math.max(90, innerHeight - r.top + 20), left: wide ? 430 : 40}; };
 const gplace = p => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(p.name + ' Koh Rong') + '&query_place_id=' + p.gid;
 const gdir = p => 'https://www.google.com/maps/dir/?api=1&destination=' + p.lat + ',' + p.lng;
 function show(p){
@@ -209,7 +212,7 @@ function show(p){
   open((back ? '<button class="backbtn" id="back">‹ Back to list</button>' : '') +
     `<h2>${esc(p.name)}</h2><p class="muted">${c[0]} ${esc(home ? 'Restaurant and bungalows since 2008' : p.kind || c[1].replace(/s$/, ''))}${d ? ' · ' + far(d) + ' away in a straight line' : ''}</p>` +
     (p.note ? `<p>${esc(p.note)}</p>` : '') + '<div class="acts">' +
-    (home || p.route ? '<a class="act coral" href="/#find">The way in, with photos</a>' : '') +
+    (home || p.route ? '<a class="act coral" href="/#photos">The way in, with photos</a>' : '') +
     (home ? '<a class="act" href="/#menu">Menu</a><a class="act" href="/#rooms">Stay</a>' : '') +
     (p.gid ? `<a class="act" href="${gplace(p)}" target="_blank" rel="noopener">Reviews and hours on Google</a>` : '') +
     `<a class="act" href="${gdir(p)}" target="_blank" rel="noopener">Directions</a></div>` +
@@ -300,11 +303,11 @@ if (new URLSearchParams(location.search).has('add')){
       if (m && !tileUrl) await loadTileUrl();
       return {data: await get(m ? tileAt(m[1], m[2], m[3]) : req.url.replace('kr://', 'https://'), false, abort.signal)};
     });
-    try { map = new maplibregl.Map({container:'map', style:style(), bounds:[[103.205,10.645],[103.32,10.785]], fitBoundsOptions:{padding:{top:110,bottom:90,left:10,right:10}},
-      maxBounds:[[102.95,10.45],[103.6,10.95]], minZoom:9.5, maxZoom:19, pitchWithRotate:false, dragRotate:false, attributionControl:{compact:true}}); }
+    try { map = new maplibregl.Map({container:'map', style:style(), bounds:[[103.205,10.645],[103.32,10.785]], fitBoundsOptions:{padding:EMBED ? {top:80,bottom:40,left:10,right:10} : {top:110,bottom:90,left:10,right:10}},
+      maxBounds:[[102.95,10.45],[103.6,10.95]], minZoom:9.5, maxZoom:19, pitchWithRotate:false, dragRotate:false, cooperativeGestures:EMBED, attributionControl:{compact:true}}); }
     catch (e) { map = null; }
     if (!map){
-      $('map').innerHTML = '<p class="nomap">This browser can’t draw the map, but the buttons and search still list every place, with directions.</p>';
+      $('map').innerHTML = '<p class="nomap">' + (EMBED ? 'This browser can’t draw the map. The steps below show the way, or open Google Maps.' : 'This browser can’t draw the map, but the buttons and search still list every place, with directions.') + '</p>';
       if (tileUrl) await loadBusinesses();
       return;
     }
