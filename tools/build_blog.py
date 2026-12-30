@@ -4,7 +4,7 @@
 Writes blog/index.html, blog/<slug>/index.html, the newest 3 posts on the home page
 (between the BLOG markers in index.html) and sitemap.xml.
 
-A post's "body" is a list of: "a paragraph", {"h": "Heading"},
+A post's "body" is a list of: "a paragraph", {"h": "Heading"}, {"list": ["item", "item"]},
 {"img": "/photos/x.webp", "alt": "...", "caption": "optional", "w": 1000, "h": 750}.
 """
 import datetime, html, json, pathlib, re
@@ -82,6 +82,7 @@ def page(title, desc, path, body, image, ld=None):
 
 def block(b):
     if isinstance(b, str): return f"<p>{e(b)}</p>"
+    if "list" in b: return "<ul>" + "".join(f"<li>{e(x)}</li>" for x in b["list"]) + "</ul>"
     if "img" in b:
         cap = f'<figcaption>{e(b["caption"])}</figcaption>' if b.get("caption") else ""
         return f'<figure><img loading="lazy" src="{e(b["img"])}" width="{b["w"]}" height="{b["h"]}" alt="{e(b["alt"])}">{cap}</figure>'

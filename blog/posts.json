@@ -5,11 +5,10 @@
     "date": "2026-12-30",
     "summary": "A village of tents, a gallery on the sand, a singing saw, and a little more paradise built by hand.",
     "cover": {
-      "src": "/photos/x26-sunset-path.webp",
-      "alt": "A woman walks towards a glowing orange sunset over the sea, between palms and a hammock",
-      "w": 1200,
-      "h": 1100,
-      "pos": "50% 62%"
+      "src": "/photos/k59-beach-sunset-old-boat.webp",
+      "alt": "Golden sunset over the sea behind palms, a hammock and an old wooden boat",
+      "w": 1000,
+      "h": 663
     },
     "body": [
       "There is an hour here when the sky turns to honey, the sea turns to copper, and the whole bay seems to hold its breath. Most evenings, a handful of us are lucky enough to see it. This Christmas, we had company.",
@@ -62,6 +61,44 @@
         "alt": "A woman standing barefoot at the water’s edge at dusk, with a fishing boat on the horizon",
         "w": 1200,
         "h": 1300
+      }
+    ]
+  },
+  {
+    "slug": "the-story-of-lonely-beach",
+    "title": "Dany and the story of Lonely Beach",
+    "date": "2026-11-27",
+    "summary": "How a safe mooring became a home: the man who came ashore in 2008 and never left.",
+    "cover": {
+      "src": "/photos/00-dany.webp",
+      "alt": "Dany, the founder of Lonely Beach, smiling on the sandy path between palms and jungle",
+      "w": 900,
+      "h": 1209,
+      "pos": "50% 62%"
+    },
+    "body": [
+      "Some beaches you visit. This one you find. Lonely as in secluded: a hidden bay on Koh Rong’s northern tip, where the jungle meets the sea. Dany has welcomed travellers here since 2008, in English, French, German, Italian, Spanish and Khmer.",
+      {
+        "h": "Where it began"
+      },
+      "Dany knew this coast from the water first. He ran a dive company out of Sihanoukville, surveying the islands for the government. In the dry season, one bay on Koh Rong’s northern tip lay calm while the sea elsewhere rolled. It was the safest mooring around the island.",
+      "He anchored here again and again. In 2008, he came ashore and stayed.",
+      "Everything arrived by boat. Water came from a well drilled on arrival. Truck batteries were shipped in to charge phones and light a few bulbs after dark. A generator ran the tools while Dany and a handful of Khmer staff built the first bungalows. Then the solar panels went up, and the sun has powered the place ever since.",
+      "He named the beach Lonely Beach, and the island offshore Coral Island. Today Lonely Beach is one of the oldest businesses on Koh Rong, and you’ll find it in Lonely Planet.",
+      "The beach is quiet. The welcome is not.",
+      "Dany found this bay from the sea. You can find it from the map.",
+      {
+        "h": "Life on the beach today"
+      },
+      {
+        "list": [
+          "Sleep in a solar-powered bungalow by the sea",
+          "Eat fresh at the beach restaurant, open to everyone from 8am to 9pm",
+          "Start the day with yoga on the sand",
+          "Swim out to Coral Island, explore it on foot and snorkel its reef",
+          "Share the jungle with its wild residents",
+          "On moonless nights, swim through water that glows around you"
+        ]
       }
     ]
   }
