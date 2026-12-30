@@ -1,0 +1,21 @@
+[
+  {
+    "slug": "christmas-at-lonely-beach",
+    "title": "Christmas at Lonely Beach",
+    "date": "2026-12-30",
+    "summary": "A tent village, an art exhibition, a hand pan and a musical saw: how we spent Christmas on the beach.",
+    "cover": {"src": "/photos/k33-beach-bbq-firepit.webp", "alt": "A fire burning on the sand at Lonely Beach, with thatched huts and palms behind", "w": 1000, "h": 750},
+    "body": [
+      "Most days up here it’s jungle behind, sea in front and nobody else around. Christmas was a little different.",
+      {"h": "A village of tents"},
+      "So many people wanted to spend it with us that the bungalows couldn’t hold everyone. So we set up a tent village to make room.",
+      {"h": "Volleyball and a gym on the move"},
+      "The volleyball net went up, and the beach gym was moved to a new spot.",
+      {"h": "Artists on the beach"},
+      "Best of all, artists came together here. Luis, our resident artist, put up an exhibition. Our friend Martin joined us with his hand pan.",
+      {"h": "Teddy and his trusty saw"},
+      "Teddy, our resident carpenter, helped build some new benches. Then he brought out his trusty saw again, this time to play it as an instrument.",
+      "Thank you to everyone who came, helped, made something or played something. Come and try the benches."
+    ]
+  }
+]

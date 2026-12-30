@@ -1,0 +1,14 @@
+/* Blog cards and Instagram panel, used on the home page and on /blog/ */
+.posts{display:grid;gap:14px}
+.post{display:block;background:#fff;border-radius:18px;overflow:hidden;text-decoration:none;color:#15262b;box-shadow:0 8px 24px -14px rgba(11,60,73,.35)}
+.post img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.post div{padding:16px 18px 18px}
+.post time{font-size:13px;font-weight:700;color:#5a6b6f}
+.post h3{font-size:23px;color:#0b3c49;margin:4px 0 6px}
+.post p{font-size:16px;color:#33474c;margin:0}
+.post span{display:inline-block;margin-top:10px;font-weight:700;color:#b13d1a}
+.igfeed{margin-top:30px}
+.igfeed h3{font-size:24px;color:#0b3c49;margin-bottom:4px}
+.igfeed p{color:#5a6b6f;margin:0 0 14px}
+.igbox{max-width:540px;container-type:inline-size;margin-bottom:14px}
+.igbox iframe{display:block;width:100%;height:600px;height:calc(232px + 67cqw);border:0;border-radius:18px;background:#fff}
