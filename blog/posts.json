@@ -1,99 +1,163 @@
 [
-  {
-    "slug": "christmas-at-lonely-beach",
-    "title": "Christmas at Lonely Beach",
-    "date": "2026-12-30",
-    "summary": "A village of tents, a gallery on the sand, a singing saw, and a little more paradise built by hand.",
-    "cover": {
-      "src": "/photos/k59-beach-sunset-old-boat.webp",
-      "alt": "Golden sunset over the sea behind palms, a hammock and an old wooden boat",
-      "w": 1000,
-      "h": 663
-    },
-    "body": [
-      "There is an hour here when the sky turns to honey, the sea turns to copper, and the whole bay seems to hold its breath. Most evenings, a handful of us are lucky enough to see it. This Christmas, we had company.",
-      "Friends, travellers, artists and makers found their way to the far northern tip of Koh Rong. They came for the quiet. Then they rolled up their sleeves and helped us make the place more beautiful.",
-      {
-        "img": "/photos/x26-bar-and-artwork.webp",
-        "alt": "A man leaning on the driftwood bar in a patterned shirt, with a black and white leaf artwork hanging behind him",
-        "w": 1200,
-        "h": 1250
-      },
-      {
-        "h": "A village among the palms"
-      },
-      "It began with the happiest of problems: more people than bungalows. So we put up tents, one beside another, until a little village stood where there had been only space. Canvas for walls, stars for a ceiling, and the sea for an alarm clock.",
-      {
-        "img": "/photos/x26-friends-at-the-bar.webp",
-        "alt": "Three friends smiling behind the thatched beach bar, with a fresh green coconut in front",
-        "w": 1200,
-        "h": 900
-      },
-      {
-        "h": "Paradise, built by hand"
-      },
-      "Lonely Beach has always grown this way, one piece at a time, by the people who love it. This Christmas it grew again. The volleyball net went up. The beach gym moved to its new home. And Teddy, our resident carpenter, helped turn timber into benches, made for long lunches and longer conversations.",
-      {
-        "h": "A gallery with the sea next door"
-      },
-      "Then came the art. Luis, our resident artist, put up an exhibition, and suddenly the beach had a gallery, with salt in the air and sand on the floor.",
-      {
-        "h": "The saw that learned to sing"
-      },
-      "Our friend Martin brought his hand pan, an instrument that sounds like warm rain deciding to become a song. Teddy answered with the last thing anyone expected: his trusty saw. The same hands that had been building benches now drew music from the blade, sweet, ghostly and completely unforgettable.",
-      {
-        "h": "One long table"
-      },
-      "And every good day needs somewhere to end. Ours was around the big wooden table, under warm lights and strings of shells, with plates piled high and somebody always laughing before the story was finished.",
-      {
-        "img": "/photos/x26-long-table.webp",
-        "alt": "A group of friends laughing around a long wooden table in the restaurant at night, under string lights and shell garlands",
-        "w": 1400,
-        "h": 889
-      },
-      {
-        "h": "Still becoming"
-      },
-      "To everyone who pitched a tent, carried a plank, hung a picture or played us a tune: thank you. You left this place lovelier than you found it.",
-      "Paradise is never quite finished here, and that may be the best thing about it. Come and sit on a new bench, order a fresh coconut, and stay for the hour when the sky turns to honey."
-    ]
+ {
+  "slug": "christmas-at-lonely-beach",
+  "title": "Christmas at Lonely Beach",
+  "date": "2026-12-30",
+  "summary": "A village of tents, a gallery on the sand, a singing saw, and a little more paradise built by hand.",
+  "cover": {
+   "src": "/photos/k59-beach-sunset-old-boat.webp",
+   "alt": "Golden sunset over the sea behind palms, a hammock and an old wooden boat",
+   "w": 1000,
+   "h": 663
   },
-  {
-    "slug": "the-story-of-lonely-beach",
-    "title": "Dany and the story of Lonely Beach",
-    "date": "2026-11-27",
-    "summary": "How a safe mooring became a home: the man who came ashore in 2008 and never left.",
-    "cover": {
-      "src": "/photos/00-dany.webp",
-      "alt": "Dany, the founder of Lonely Beach, smiling on the sandy path between palms and jungle",
-      "w": 900,
-      "h": 1209,
-      "pos": "50% 62%"
-    },
-    "body": [
-      "Some beaches you visit. This one you find. Lonely as in secluded: a hidden bay on Koh Rong’s northern tip, where the jungle meets the sea. Dany has welcomed travellers here since 2008, in English, French, German, Italian, Spanish and Khmer.",
-      {
-        "h": "Where it began"
-      },
-      "Dany knew this coast from the water first. He ran a dive company out of Sihanoukville, surveying the islands for the government. In the dry season, one bay on Koh Rong’s northern tip lay calm while the sea elsewhere rolled. It was the safest mooring around the island.",
-      "He anchored here again and again. In 2008, he came ashore and stayed.",
-      "Everything arrived by boat. Water came from a well drilled on arrival. Truck batteries were shipped in to charge phones and light a few bulbs after dark. A generator ran the tools while Dany and a handful of Khmer staff built the first bungalows. Then the solar panels went up, and the sun has powered the place ever since.",
-      "He named the beach Lonely Beach, and the island offshore Coral Island. Today Lonely Beach is one of the oldest businesses on Koh Rong, and you’ll find it in Lonely Planet.",
-      "The beach is quiet. The welcome is not.",
-      "Dany found this bay from the sea. You can find it from the map.",
-      {
-        "h": "Life on the beach today"
-      },
-      {
-        "list": [
-          "Sleep in a solar-powered bungalow by the sea",
-          "Eat fresh at the beach restaurant, open to everyone from 8am to 9pm",
-          "Start the day with yoga on the sand",
-          "Swim out to Coral Island, explore it on foot and snorkel its reef",
-          "Share the jungle with its wild residents",
-          "On moonless nights, swim through water that glows around you"
-        ]
-      }
+  "body": [
+   "There is an hour here when the sky turns to honey, the sea turns to copper, and the whole bay seems to hold its breath. Most evenings, a handful of us are lucky enough to see it. This Christmas, we had company.",
+   "Friends, travellers, artists and makers found their way to the far northern tip of Koh Rong. They came for the quiet. Then they rolled up their sleeves and helped us make the place more beautiful.",
+   {
+    "img": "/photos/x26-bar-and-artwork.webp",
+    "alt": "A man leaning on the driftwood bar in a patterned shirt, with a black and white leaf artwork hanging behind him",
+    "w": 1200,
+    "h": 1250
+   },
+   {
+    "h": "A village among the palms"
+   },
+   "It began with the happiest of problems: more people than bungalows. So we put up tents, one beside another, until a little village stood where there had been only space. Canvas for walls, stars for a ceiling, and the sea for an alarm clock.",
+   {
+    "img": "/photos/x26-friends-at-the-bar.webp",
+    "alt": "Three friends smiling behind the thatched beach bar, with a fresh green coconut in front",
+    "w": 1200,
+    "h": 900
+   },
+   {
+    "h": "Paradise, built by hand"
+   },
+   "Lonely Beach has always grown this way, one piece at a time, by the people who love it. This Christmas it grew again. The volleyball net went up. The beach gym moved to its new home. And Teddy, our resident carpenter, helped turn timber into benches, made for long lunches and longer conversations.",
+   {
+    "h": "A gallery with the sea next door"
+   },
+   "Then came the art. Luis, our resident artist, put up an exhibition, and suddenly the beach had a gallery, with salt in the air and sand on the floor.",
+   {
+    "h": "The saw that learned to sing"
+   },
+   "Our friend Martin brought his hand pan, an instrument that sounds like warm rain deciding to become a song. Teddy answered with the last thing anyone expected: his trusty saw. The same hands that had been building benches now drew music from the blade, sweet, ghostly and completely unforgettable.",
+   {
+    "h": "One long table"
+   },
+   "And every good day needs somewhere to end. Ours was around the big wooden table, under warm lights and strings of shells, with plates piled high and somebody always laughing before the story was finished.",
+   {
+    "img": "/photos/x26-long-table.webp",
+    "alt": "A group of friends laughing around a long wooden table in the restaurant at night, under string lights and shell garlands",
+    "w": 1400,
+    "h": 889
+   },
+   {
+    "h": "Still becoming"
+   },
+   "To everyone who pitched a tent, carried a plank, hung a picture or played us a tune: thank you. You left this place lovelier than you found it.",
+   "Paradise is never quite finished here, and that may be the best thing about it. Come and sit on a new bench, order a fresh coconut, and stay for the hour when the sky turns to honey."
+  ]
+ },
+ {
+  "slug": "the-story-of-lonely-beach",
+  "title": "Dany and the story of Lonely Beach",
+  "date": "2026-11-27",
+  "summary": "How a safe mooring became a home: the man who came ashore in 2008 and never left.",
+  "cover": {
+   "src": "/photos/00-dany.webp",
+   "alt": "Dany, the founder of Lonely Beach, smiling on the sandy path between palms and jungle",
+   "w": 900,
+   "h": 1209,
+   "pos": "50% 62%"
+  },
+  "body": [
+   "Some beaches you visit. This one you find. Lonely as in secluded: a hidden bay on Koh Rong’s northern tip, where the jungle meets the sea. Dany has welcomed travellers here since 2008, in English, French, German, Italian, Spanish and Khmer.",
+   {
+    "h": "Where it began"
+   },
+   "Dany knew this coast from the water first. He ran a dive company out of Sihanoukville, surveying the islands for the government. In the dry season, one bay on Koh Rong’s northern tip lay calm while the sea elsewhere rolled. It was the safest mooring around the island.",
+   "He anchored here again and again. In 2008, he came ashore and stayed.",
+   "Everything arrived by boat. Water came from a well drilled on arrival. Truck batteries were shipped in to charge phones and light a few bulbs after dark. A generator ran the tools while Dany and a handful of Khmer staff built the first bungalows. Then the solar panels went up, and the sun has powered the place ever since.",
+   "He named the beach Lonely Beach, and the island offshore Coral Island. Today Lonely Beach is one of the oldest businesses on Koh Rong, and you’ll find it in Lonely Planet.",
+   "The beach is quiet. The welcome is not.",
+   "Dany found this bay from the sea. You can find it from the map.",
+   {
+    "h": "Life on the beach today"
+   },
+   {
+    "list": [
+     "Sleep in a solar-powered bungalow by the sea",
+     "Eat fresh at the beach restaurant, open to everyone from 8am to 9pm",
+     "Start the day with yoga on the sand",
+     "Swim out to Coral Island, explore it on foot and snorkel its reef",
+     "Share the jungle with its wild residents",
+     "On moonless nights, swim through water that glows around you"
     ]
-  }
+   }
+  ]
+ },
+ {
+  "slug": "less-on-purpose",
+  "title": "Less, on purpose",
+  "date": "2026-12-12",
+  "summary": "Why there’s no wifi, why showers come in a bucket, and what we do and don’t mean when we talk about living closer to nature.",
+  "cover": {
+   "src": "/photos/k81-beach-stars-palms.webp",
+   "alt": "Palm trees silhouetted against a night sky full of stars",
+   "w": 1000,
+   "h": 667
+  },
+  "body": [
+   "People sometimes arrive at Lonely Beach a little uneasy. There’s no road. There’s no wifi. The shower is a bucket, and there’s a note asking you to hang your food outside the bungalow. By the second morning, those same things are often what they talk about most fondly.",
+   "This isn’t a manifesto. It’s an honest account of how the place works, why we’ve kept it this way, and where we still fall short.",
+   {
+    "h": "Built around what the place could give"
+   },
+   "When Dany came ashore in 2008 there was nothing here to plug into. Water came from a well. Light came from truck batteries shipped in by boat. The way we live now grew out of those limits rather than in spite of them.",
+   "Today all of our electricity comes from solar panels. That’s why we ask you to charge your phone during the day: when the sun goes down, so does our supply. Water is precious for the same reason, so showers come by the bucket. It takes about a minute to get the hang of.",
+   {
+    "h": "Why there’s no wifi"
+   },
+   "It’s the question we’re asked most. There’s no wifi here, and we’ve come to see that as something we offer rather than something we lack.",
+   "We won’t pretend you’re cut off from the world. A Smart SIM usually finds a signal, and if you need to call home, you can. But nothing here is competing for your attention. What fills the space is ordinary and old-fashioned: people talk at the long table, read in hammocks, swim, and watch the sky change colour.",
+   {
+    "img": "/photos/k49-activity-jungle-walk.webp",
+    "alt": "Three people walking away from the camera along a dirt track through green scrub, with a tall palm and forested hills ahead",
+    "w": 512,
+    "h": 768
+   },
+   {
+    "h": "Getting here is part of it"
+   },
+   "There’s no road to the beach. The last stretch is a dirt track past buffalo fields and a coconut farm, then a path through the jungle. It isn’t the easy way, and that is a big part of why the bay is still quiet.",
+   {
+    "h": "Sharing the place with those who were here first"
+   },
+   "This is the jungle, and we are guests in it as much as you are. Geckos live in the rooms. Ants and mice find food fast, which is why we ask you to hang yours outside. Crabs, starfish and monkeys turn up when they please, and on moonless nights the sea itself glows with plankton when you swim through it.",
+   "If you meet any of these neighbours, give them space: watch, don’t touch, and please don’t feed them.",
+   {
+    "img": "/photos/k54-wild-gecko.webp",
+    "alt": "A gecko clinging to a wooden wall",
+    "w": 512,
+    "h": 768
+   },
+   {
+    "h": "What we don’t claim"
+   },
+   "Words like “eco” are used so loosely now that they’ve almost stopped meaning anything. So here is where we honestly stand:",
+   {
+    "list": [
+     "Getting to an island still means boats and motorbikes, and they burn fuel.",
+     "Like most places in Cambodia, some of what we buy still arrives in plastic. Bring a bottle and we’ll refill it for 50 cents.",
+     "We haven’t measured our footprint, so we won’t put a number on it or call ourselves anything we can’t show you."
+    ]
+   },
+   "We’re a small beach place that chose to live with less, and we’re still learning how to do it better.",
+   {
+    "h": "An invitation, not a rulebook"
+   },
+   "None of this is a test you can fail. Come for lunch and head home again. Or stay a few nights, let your phone run flat, charge it again when the sun’s up, and see what’s left when the noise goes quiet.",
+   "The bay was here long before us. We’d like it to look much the same long after."
+  ]
+ }
 ]
